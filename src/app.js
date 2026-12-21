@@ -1,6 +1,13 @@
 import {
-  ASCENT_TEXT, RED_FLAGS, SCORES, SYMPTOMS, VERDICT_TEXT,
-  advice, ascentLevel, lakeLouise, toText,
+  ASCENT_TEXT,
+  RED_FLAGS,
+  SCORES,
+  SYMPTOMS,
+  VERDICT_TEXT,
+  advice,
+  ascentLevel,
+  lakeLouise,
+  toText,
 } from "./ams.js";
 import { ROUTES, ROUTE_VERIFIED } from "./routes.js";
 
@@ -79,7 +86,8 @@ function renderRoutes() {
       button.textContent = `${point.name} ${point.m} m`;
       button.addEventListener("click", () => {
         const previous = Number($("todaySleep").value);
-        if (Number.isFinite(previous) && previous > 0) $("prevSleep").value = String(previous);
+        if (Number.isFinite(previous) && previous > 0)
+          $("prevSleep").value = String(previous);
         $("todaySleep").value = String(point.m);
         readSleep();
       });
@@ -112,7 +120,8 @@ function update() {
   const level = ascentLevel(state.prevSleep, state.todaySleep);
   const ascent = ASCENT_TEXT[level];
   const delta = state.todaySleep - state.prevSleep;
-  const suffix = level === "unknown" ? "" : `（今天 ${delta >= 0 ? "+" : ""}${delta} m）`;
+  const suffix =
+    level === "unknown" ? "" : `（今天 ${delta >= 0 ? "+" : ""}${delta} m）`;
   setVerdict($("ascentOut"), ascent.tone, ascent.title + suffix, ascent.note);
 
   const filled = SYMPTOMS.every((s) => Number.isInteger(state.scores[s.key]));
@@ -121,7 +130,12 @@ function update() {
   } else {
     const { total, verdict } = lakeLouise(state.scores);
     const text = VERDICT_TEXT[verdict];
-    setVerdict($("scoreOut"), text.tone, `${text.title} · ${total}/12`, text.note);
+    setVerdict(
+      $("scoreOut"),
+      text.tone,
+      `${text.title} · ${total}/12`,
+      text.note,
+    );
   }
 
   const list = $("advice");
@@ -180,7 +194,9 @@ function exportLog() {
     $("savedMsg").textContent = "还没有记录。";
     return;
   }
-  const blob = new Blob([entries.map(toText).join("\n\n")], { type: "text/plain;charset=utf-8" });
+  const blob = new Blob([entries.map(toText).join("\n\n")], {
+    type: "text/plain;charset=utf-8",
+  });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = `ams-${new Date().toISOString().slice(0, 10)}.txt`;

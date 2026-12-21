@@ -13,7 +13,9 @@ async function exists(name) {
 
 test("index.html 引用的本地文件都存在", async () => {
   const html = await read("index.html");
-  const refs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map((m) => m[1]);
+  const refs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(
+    (m) => m[1],
+  );
   const local = refs.filter((ref) => !/^https?:/.test(ref));
   assert.ok(local.length >= 2);
   for (const ref of local) await exists(ref);

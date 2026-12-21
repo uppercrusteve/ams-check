@@ -1,9 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  advice, ascentLevel, lakeLouise, toText,
-} from "../src/ams.js";
+import { advice, ascentLevel, lakeLouise, toText } from "../src/ams.js";
 
 test("不填海拔返回 unknown", () => {
   assert.equal(ascentLevel(NaN, 3000), "unknown");
@@ -43,7 +41,10 @@ test("头痛加总分 3 判 AMS", () => {
 });
 
 test("总分 6 判中重度", () => {
-  assert.equal(lakeLouise({ headache: 2, gut: 2, fatigue: 2 }).verdict, "severe");
+  assert.equal(
+    lakeLouise({ headache: 2, gut: 2, fatigue: 2 }).verdict,
+    "severe",
+  );
 });
 
 test("单项封顶 3 分", () => {
@@ -55,7 +56,12 @@ test("空输入不炸", () => {
 });
 
 test("红旗项排在最前", () => {
-  const items = advice({ scores: {}, flags: ["走路不稳"], prevSleep: 3000, todaySleep: 3100 });
+  const items = advice({
+    scores: {},
+    flags: ["走路不稳"],
+    prevSleep: 3000,
+    todaySleep: 3100,
+  });
   assert.match(items[0].text, /立即下撤/);
   assert.equal(items[0].tone, "alert");
 });

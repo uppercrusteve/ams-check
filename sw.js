@@ -16,9 +16,13 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
-    ),
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)),
+        ),
+      ),
   );
   self.clients.claim();
 });
@@ -29,7 +33,9 @@ async function respond(request) {
   const network = fetch(request)
     .then((response) => {
       if (response.ok) {
-        caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
+        caches
+          .open(CACHE)
+          .then((cache) => cache.put(request, response.clone()));
       }
       return response;
     })

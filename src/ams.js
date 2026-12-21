@@ -27,7 +27,8 @@ export const RED_FLAGS = [
 ];
 
 export function ascentLevel(prevSleep, todaySleep) {
-  if (!Number.isFinite(prevSleep) || !Number.isFinite(todaySleep)) return "unknown";
+  if (!Number.isFinite(prevSleep) || !Number.isFinite(todaySleep))
+    return "unknown";
   const delta = todaySleep - prevSleep;
   if (todaySleep < RULES.floor && prevSleep < RULES.floor) return "below";
   if (delta <= 0) return "down";
@@ -37,10 +38,22 @@ export function ascentLevel(prevSleep, todaySleep) {
 }
 
 export const ASCENT_TEXT = {
-  unknown: { tone: "muted", title: "先填海拔", note: "两个海拔都要填才能算净上升。" },
-  below: { tone: "ok", title: "在 2500 m 以下", note: "这个高度上升限制通常放宽，照常走。" },
+  unknown: {
+    tone: "muted",
+    title: "先填海拔",
+    note: "两个海拔都要填才能算净上升。",
+  },
+  below: {
+    tone: "ok",
+    title: "在 2500 m 以下",
+    note: "这个高度上升限制通常放宽，照常走。",
+  },
   down: { tone: "ok", title: "没有净上升", note: "下撤或持平，负担不增加。" },
-  ok: { tone: "ok", title: "上升幅度正常", note: "睡眠海拔上升不超过 500 m，符合通用建议。" },
+  ok: {
+    tone: "ok",
+    title: "上升幅度正常",
+    note: "睡眠海拔上升不超过 500 m，符合通用建议。",
+  },
   fast: {
     tone: "watch",
     title: "上升偏快",
@@ -100,15 +113,30 @@ export function advice({ scores, flags = [], prevSleep, todaySleep }) {
     });
   }
   if (verdict === "severe") {
-    items.push({ tone: "alert", text: "今天下降 500 m 以上，下降后症状通常明显缓解。" });
+    items.push({
+      tone: "alert",
+      text: "今天下降 500 m 以上，下降后症状通常明显缓解。",
+    });
   } else if (verdict === "ams") {
-    items.push({ tone: "watch", text: "取消今天的爬升，多喝水，别喝酒，别用力。" });
-    items.push({ tone: "watch", text: "24 小时内没好转、或出现红旗项，就下撤。" });
+    items.push({
+      tone: "watch",
+      text: "取消今天的爬升，多喝水，别喝酒，别用力。",
+    });
+    items.push({
+      tone: "watch",
+      text: "24 小时内没好转、或出现红旗项，就下撤。",
+    });
   } else {
-    items.push({ tone: "ok", text: "可以继续，但今晚睡眠海拔别比昨晚高 500 m 以上。" });
+    items.push({
+      tone: "ok",
+      text: "可以继续，但今晚睡眠海拔别比昨晚高 500 m 以上。",
+    });
   }
   if (ascent === "too-fast" || ascent === "fast") {
-    items.push({ tone: "watch", text: "上升偏快：明天加一天适应，或回到低处睡。" });
+    items.push({
+      tone: "watch",
+      text: "上升偏快：明天加一天适应，或回到低处睡。",
+    });
   }
   items.push({ tone: "muted", text: "评分只是自评，不替代医生判断。" });
   return items;
